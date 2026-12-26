@@ -1,5 +1,41 @@
 ![d0midigi's GitHub Banner](https://raw.githubusercontent.com/GeneralKaos666/GeneralKaos666/HEAD/GeneralKaos666-readme-banner.png)
 
+
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com">
+        <kbd><strong>✨ PROJECT ONE &nbsp;→</strong></kbd>
+      </a>
+      <br/><br/>
+      <sub>Short description of your project or resource goes right here.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com">
+        <kbd><strong>📚 DOCUMENTATION &nbsp;→</strong></kbd>
+      </a>
+      <br/><br/>
+      <sub>Another concise summary kept to one or two lines.</sub>
+    </td>
+  </tr>
+</table>
+
+
+<a href="https://github.com">
+  <img src="https://shields.io" alt="Documentation" height="42" />
+</a>
+
+
+<a href="https://github.com">
+  <img src="./img/badge-card.svg" alt="Resource Title" width="49%" />
+</a>
+<a href="https://github.com">
+  <img src="./img/badge-card-2.svg" alt="Resource Title 2" width="49%" />
+</a>
+
+
+
 <p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=24&pause=900&color=B026FF&center=true&vcenter=true&width=600&lines=Android+%26+Mobile+App+Developer;KDE+Plasma+Desktop+Themer;Terminal+%26+Shell+Enthusiast;Git+%26+Open+Source+Builder" alt="Android & Mobile App Developer, KDE Plasma Desktop Themer, Terminal & Shell Enthusiast, Git & Open Source Builder" />
 </p>
