@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Search and filter every HTML page in the HackHerWay cybersecurity archive.">
+  <meta name="theme-color" content="#0b0b0b">
+  <title>Complete Site Archive — HackHerWay</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site-catalog.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body class="hhw-page">
+  <main class="hhw-index-main" data-hhw-archive>
+    <header class="hhw-index-header">
+      <h1>Every page.<br>One index.</h1>
+      <p>The complete HackHerWay archive, including polished destinations, deep technical documentation, independent projects, alternate layouts, and legacy experiments. Search by subject, title, or filename—or narrow the terrain by collection.</p>
+    </header>
+
+    <section class="hhw-index-controls" aria-label="Archive filters">
+      <label for="hhw-archive-query">Search the archive
+        <input id="hhw-archive-query" type="search" placeholder="Kerberos, glossary, Nmap, CodePen, MP3…" autocomplete="off">
+      </label>
+      <label for="hhw-archive-collection">Collection
+        <select id="hhw-archive-collection"><option value="">All collections</option></select>
+      </label>
+      <label class="hhw-index-toggle" for="hhw-archive-placeholders">
+        <input id="hhw-archive-placeholders" type="checkbox">
+        Include empty legacy placeholders
+      </label>
+    </section>
+
+    <div class="hhw-index-summary">
+      <span data-hhw-archive-count aria-live="polite">Loading the archive…</span>
+      <button type="button" data-hhw-archive-clear>Clear filters</button>
+    </div>
+
+    <div class="hhw-index-list" data-hhw-archive-list></div>
+    <div class="hhw-index-empty" data-hhw-archive-empty>
+      <strong>No pages found.</strong>
+      Try a broader topic, remove the collection filter, or search by a shorter filename fragment.
+    </div>
+    <noscript><p>The full searchable archive needs JavaScript. You can still <a href="index.html">return home</a> or browse the <a href="hhw-docs.html">documentation hub</a>, <a href="bibliotech/index.html">Bibliotect</a>, and <a href="blog.html">blog</a>.</p></noscript>
+  </main>
+</body>
+</html>
