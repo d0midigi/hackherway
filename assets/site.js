@@ -107,7 +107,8 @@
           title: fallbackTitle(item.path),
           collection: fallbackCollection(item.path),
           keywords: item.path.split('/').slice(0, -1).join(' ').replace(/-/g, ' '),
-          ...(featured.has(item.path) ? { featured: true } : {})
+          ...(item.size < 12 ? { placeholder: true } : {}),
+          ...(featured.has(item.path) && item.size >= 12 ? { featured: true } : {})
         })));
     }
     if (needsLibrary) {
