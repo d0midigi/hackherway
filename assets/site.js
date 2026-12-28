@@ -7,6 +7,12 @@
   const pages = Array.isArray(catalog.pages) ? catalog.pages : [];
   const collections = Array.isArray(catalog.collections) ? catalog.collections : [];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const defaultCollections = [
+    ['start', 'Start Here'], ['library', 'Bibliotect'], ['knowledge', 'Knowledge Base'],
+    ['domains', 'Cyber Domains'], ['writing', 'Security Ramblings'], ['docs', 'Docs & Tools'],
+    ['research', 'Research'], ['frontend', 'Frontend & CodePen'], ['interactive', 'Music & Interactive'],
+    ['reference', 'Reference'], ['blog', 'Blog'], ['design', 'Design Archive']
+  ];
 
   const icons = {
     home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10M9 20v-6h6v6"/></svg>',
@@ -47,6 +53,74 @@
 
   function searchable(value) {
     return String(value || '').toLowerCase().replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function fallbackTitle(path) {
+    const overrides = {
+      'index.html': 'HackHerWay — Unified Cyber Archive',
+      'site-index.html': 'Complete Site Archive — HackHerWay',
+      'glossary.html': 'Cybersecurity Glossary',
+      'bibliotech/index.html': 'Bibliotect — PDF & EPUB Cyber Library',
+      'frontend-projects/codepen-portfolio.html': 'CodePen Portfolio & Frontend Studies',
+      'security-ramblings/active-directory/blog-ad-attack-and-defense.html': 'Active Directory Attack & Defense'
+    };
+    if (overrides[path]) return overrides[path];
+    const parts = path.split('/');
+    let stem = parts[parts.length - 1].replace(/\.html$/i, '');
+    if (/^index(?:_new)?$/i.test(stem) && parts.length > 1) stem = parts[parts.length - 2];
+    return stem.replace(/[-_]+/g, ' ').replace(/\b\w/g, letter => letter.toUpperCase()) || 'Untitled Page';
+  }
+
+  function fallbackCollection(path) {
+    const lower = path.toLowerCase();
+    if (lower.startsWith('bibliotech/')) return 'library';
+    if (lower.startsWith('cyberpedia/') || lower.startsWith('cybersecurity-knowledgebase/') || lower.startsWith('acs/')) return 'knowledge';
+    if (lower.startsWith('cyberepo/')) return 'domains';
+    if (lower.startsWith('security-ramblings/')) return 'writing';
+    if (lower.startsWith('vulnerability-management-and-research/')) return 'research';
+    if (lower.startsWith('frontend-projects/') || lower.startsWith('project/')) return 'frontend';
+    if (lower.startsWith('docs/')) return lower === 'docs/index.html' || lower === 'docs/ytclone/index.html' ? 'design' : 'docs';
+    if (lower.startsWith('blog/')) return 'blog';
+    if (lower.includes('glossary')) return 'reference';
+    if (/^(beatdrop|groovebox|sexy-groovebox|scrospizzle|quantum|od|tappyloaf|ding|dnb-machine)\.html$/.test(lower)) return 'interactive';
+    return 'start';
+  }
+
+  async function loadRepositoryFallback() {
+    const needsPages = !pages.length;
+    const needsLibrary = !Array.isArray(window.HHW_LIBRARY) || !window.HHW_LIBRARY.length;
+    if (!needsPages && !needsLibrary) return;
+    if (!collections.length) collections.push(...defaultCollections.map(([id, name]) => ({ id, name })));
+
+    const response = await fetch('https://api.github.com/repos/d0midigi/hackherway/git/trees/master?recursive=1', {
+      headers: { Accept: 'application/vnd.github+json' }
+    });
+    if (!response.ok) throw new Error(`Repository catalog request failed: ${response.status}`);
+    const tree = await response.json();
+    const files = Array.isArray(tree.tree) ? tree.tree : [];
+    if (needsPages) {
+      const featured = new Set(['glossary.html', 'bibliotech/index.html', 'frontend-projects/codepen-portfolio.html', 'hhw-docs.html', 'groovebox.html']);
+      pages.push(...files
+        .filter(item => item.type === 'blob' && /\.html$/i.test(item.path) && item.path !== '404.html' && !item.path.startsWith('scripts/') && !item.path.startsWith('.github/'))
+        .map(item => ({
+          path: item.path,
+          title: fallbackTitle(item.path),
+          collection: fallbackCollection(item.path),
+          keywords: item.path.split('/').slice(0, -1).join(' ').replace(/-/g, ' '),
+          ...(featured.has(item.path) ? { featured: true } : {})
+        })));
+    }
+    if (needsLibrary) {
+      window.HHW_LIBRARY = files
+        .filter(item => item.type === 'blob' && /\.pdf$/i.test(item.path))
+        .map(item => {
+          const parts = item.path.split('/');
+          const filename = parts[parts.length - 1];
+          let title = filename.replace(/\.pdf$/i, '').replace(/[-_]+/g, ' ');
+          if (/^#?\d+$/.test(title)) title = `${parts[parts.length - 2].replace(/-/g, ' ')} — Document ${title}`;
+          return { path: item.path, title, category: parts.length > 2 ? parts[1] : 'miscellaneous' };
+        });
+    }
   }
 
   function buildShell() {
@@ -326,7 +400,12 @@
     render();
   }
 
-  function init() {
+  async function init() {
+    try {
+      await loadRepositoryFallback();
+    } catch (error) {
+      console.warn('Using the available local catalog; live repository fallback is unavailable.', error.message);
+    }
     buildShell();
     initHome();
     initArchive();
