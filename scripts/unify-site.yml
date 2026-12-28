@@ -1,0 +1,53 @@
+name: Unify site navigation
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+    paths:
+      - 'assets/site.css'
+      - 'assets/site.js'
+      - 'scripts/integrate_site.py'
+      - 'scripts/fetch_fonts.py'
+      - 'scripts/bibliotech-index.template.html'
+      - '.github/workflows/unify-site.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hackherway-site-integration
+  cancel-in-progress: false
+
+jobs:
+  apply-shared-shell:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch verified local fonts
+        run: python scripts/fetch_fonts.py
+
+      - name: Apply shared navigation
+        run: python scripts/integrate_site.py --repo . --prepare --generate-catalog --apply
+
+      - name: Commit integrated pages
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "All pages already use the shared shell."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Apply shared navigation to site pages"
+          git push
