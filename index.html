@@ -1,41 +1,71 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#06070B">
   <meta name="description" content="HackHerWay: one unified archive for cybersecurity notes, research, documentation, books, frontend experiments, music, and interactive projects.">
-  <meta name="theme-color" content="#0b0b0b">
   <title>HackHerWay — Unified Cyber Archive</title>
   <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/dossier.css" data-hhw-dossier>
   <script src="assets/site-catalog.js" defer></script>
   <script src="assets/site.js" defer></script>
 </head>
 <body class="hhw-page hhw-home">
+  <a class="hhw-skip" href="#dossier">Skip to the archive</a>
   <div class="hhw-home__layout">
     <aside class="hhw-home__sidebar" aria-label="Homepage sections">
-      <p class="hhw-home__side-label">Navigate the terrain</p>
-      <nav class="hhw-home__side-nav">
-        <a href="#collections"><span>Collections</span><span>01</span></a>
-        <a href="#destinations"><span>Start exploring</span><span>02</span></a>
-        <a href="site-index.html"><span>Full archive</span><span>03</span></a>
-        <a href="whoami.html"><span>Whoami</span><span>04</span></a>
-        <a href="contact.html"><span>Contact</span><span>05</span></a>
+      <p class="hhw-home__side-label">// archive_index</p>
+      <nav class="hhw-home__side-nav" aria-label="Dossier sections">
+        <details class="hhw-nav-group" open>
+          <summary>Core dossier</summary>
+          <ol>
+            <li><a href="#collections"><span>Collections</span><span>01</span></a></li>
+            <li><a href="#destinations"><span>First stops</span><span>02</span></a></li>
+            <li><a href="#archive"><span>Full archive</span><span>03</span></a></li>
+          </ol>
+        </details>
+        <details class="hhw-nav-group">
+          <summary>Explore the terrain</summary>
+          <ol>
+            <li><a href="bibliotech/index.html"><span>Bibliotect</span><span>04</span></a></li>
+            <li><a href="glossary.html"><span>Glossary</span><span>05</span></a></li>
+            <li><a href="frontend-projects/codepen-portfolio.html"><span>CodePen</span><span>06</span></a></li>
+            <li><a href="groovebox.html"><span>Groovebox</span><span>07</span></a></li>
+          </ol>
+        </details>
+        <details class="hhw-nav-group">
+          <summary>Identity</summary>
+          <ol>
+            <li><a href="whoami.html"><span>Whoami</span><span>08</span></a></li>
+            <li><a href="contact.html"><span>Contact</span><span>09</span></a></li>
+            <li><a href="https://github.com/d0midigi/hackherway" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span>10</span></a></li>
+          </ol>
+        </details>
       </nav>
       <p class="hhw-home__side-note">Offense. Defense. Research. Code. Sound.<br>One home for the whole scattered archive.</p>
     </aside>
 
-    <main class="hhw-home__main">
-      <section class="hhw-hero" aria-labelledby="hhw-home-title">
+    <main class="hhw-home__main" id="dossier">
+      <section class="hhw-hero hhw-reveal" aria-labelledby="hhw-home-title">
         <div class="hhw-hero__title-wrap">
-          <p class="hhw-hero__kicker">A personal cybersecurity archive · est. online</p>
-          <h1 class="hhw-hero__title" id="hhw-home-title"><span>Hack</span><span>Her</span><span>Way</span></h1>
+          <p class="hhw-hero__kicker">WHOAMI · CYBER ARCHIVE · 2004—2026</p>
+          <h1 class="hhw-hero__title" id="hhw-home-title"><span>Hack</span><span><em>Her</em></span><span>Way<i class="hhw-hero__mark" aria-hidden="true"></i></span></h1>
+          <p class="hhw-hero__sub">· CYBERSECURITY RESEARCH · OFFENSIVE NETSECOPS · DEFENSIVE ENGINEERING ·</p>
         </div>
         <div class="hhw-hero__content">
           <p class="hhw-hero__lede">Every page finally has a home.</p>
           <p class="hhw-hero__copy">Cybersecurity field notes, Active Directory research, defensive playbooks, a sprawling technical library, frontend studies, browser instruments, and gloriously weird experiments—connected without flattening what makes each page different.</p>
+          <div class="hhw-chips" aria-label="Archive topics">
+            <a class="hhw-chip" href="site-index.html?collection=writing">attack / defense</a>
+            <a class="hhw-chip hhw-chip--cyan" href="site-index.html?collection=knowledge">active directory</a>
+            <a class="hhw-chip hhw-chip--acid" href="site-index.html?collection=frontend">code / interface</a>
+            <a class="hhw-chip" href="site-index.html?collection=interactive">sound / play</a>
+          </div>
           <form class="hhw-hero-search" action="site-index.html" method="get">
-            <label for="hhw-home-query">Search the entire site</label>
+            <label for="hhw-home-query">// query_everything</label>
             <input id="hhw-home-query" name="q" type="search" placeholder="Try Kerberos, glossary, MP3, CodePen…" autocomplete="off">
             <button class="hhw-button" type="submit">Find a page <span aria-hidden="true">→</span></button>
           </form>
@@ -44,53 +74,62 @@
           <div><dt>HTML pages</dt><dd data-hhw-total-pages>400</dd></div>
           <div><dt>Library PDFs</dt><dd>728</dd></div>
           <div><dt>Collections</dt><dd data-hhw-total-collections>12</dd></div>
+          <div><dt>Status</dt><dd class="hhw-online">Online</dd></div>
         </dl>
       </section>
 
-      <section class="hhw-section" id="collections" aria-labelledby="hhw-collections-title">
+      <span class="hhw-ascii" aria-hidden="true">· · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ·</span>
+
+      <section class="hhw-section hhw-reveal" id="collections" aria-labelledby="hhw-collections-title">
         <div class="hhw-section__heading">
-          <h2 class="hhw-section__title" id="hhw-collections-title">Choose your terrain.</h2>
+          <div class="hhw-section__head">
+            <p class="hhw-eyebrow">01 · collection_index</p>
+            <h2 class="hhw-section__title" id="hhw-collections-title">Choose your terrain.</h2>
+          </div>
           <p class="hhw-section__copy">The collections are navigation, not a forced redesign. Original pages, tools, documents, and experiments remain intact and reachable at their existing URLs.</p>
         </div>
         <div class="hhw-collection-grid">
           <a class="hhw-collection" href="site-index.html?collection=library">
-            <div class="hhw-collection__top"><span>Read / download</span><span class="hhw-collection__count" data-hhw-collection-count="library">5 pages</span></div>
+            <div class="hhw-collection__top"><span>01 / Read + download</span><span class="hhw-collection__count" data-hhw-collection-count="library">5 pages</span></div>
             <div><h3>Bibliotect</h3><p>The PDF and EPUB cyber library: security engineering, Active Directory, access control, networking, research, and technical references.</p></div>
           </a>
           <a class="hhw-collection" href="site-index.html?collection=knowledge">
-            <div class="hhw-collection__top"><span>Learn / connect</span><span class="hhw-collection__count" data-hhw-collection-count="knowledge">7 pages</span></div>
+            <div class="hhw-collection__top"><span>02 / Learn + connect</span><span class="hhw-collection__count" data-hhw-collection-count="knowledge">7 pages</span></div>
             <div><h3>Knowledge Base</h3><p>Cyberpedia, identity topics, foundational concepts, and structured notes for building durable mental models.</p></div>
           </a>
           <a class="hhw-collection" href="site-index.html?collection=writing">
-            <div class="hhw-collection__top"><span>Attack / defend</span><span class="hhw-collection__count" data-hhw-collection-count="writing">11 pages</span></div>
+            <div class="hhw-collection__top"><span>03 / Attack + defend</span><span class="hhw-collection__count" data-hhw-collection-count="writing">11 pages</span></div>
             <div><h3>Security Ramblings</h3><p>Active Directory, MITRE ATT&amp;CK, tooling, tradecraft, and longer-form offensive and defensive security writing.</p></div>
           </a>
           <a class="hhw-collection" href="site-index.html?collection=docs">
-            <div class="hhw-collection__top"><span>Reference / use</span><span class="hhw-collection__count" data-hhw-collection-count="docs">264 pages</span></div>
+            <div class="hhw-collection__top"><span>04 / Reference + use</span><span class="hhw-collection__count" data-hhw-collection-count="docs">264 pages</span></div>
             <div><h3>Docs &amp; Tools</h3><p>A dense technical toolbox of cheatsheets, lookup utilities, ethical-hacking notes, languages, platforms, and legacy documentation.</p></div>
           </a>
           <a class="hhw-collection" href="site-index.html?collection=frontend">
-            <div class="hhw-collection__top"><span>Build / export</span><span class="hhw-collection__count" data-hhw-collection-count="frontend">6 pages</span></div>
+            <div class="hhw-collection__top"><span>05 / Build + export</span><span class="hhw-collection__count" data-hhw-collection-count="frontend">6 pages</span></div>
             <div><h3>Frontend &amp; CodePen</h3><p>Interface studies, portfolio pieces, source experiments, layout systems, and browser-native creative work.</p></div>
           </a>
           <a class="hhw-collection" href="site-index.html?collection=interactive">
-            <div class="hhw-collection__top"><span>Play / listen</span><span class="hhw-collection__count" data-hhw-collection-count="interactive">8 pages</span></div>
+            <div class="hhw-collection__top"><span>06 / Play + listen</span><span class="hhw-collection__count" data-hhw-collection-count="interactive">8 pages</span></div>
             <div><h3>Music &amp; Interactive</h3><p>Browser grooveboxes, music decks, visual toys, small games, and experiments that deserve a place of their own.</p></div>
           </a>
           <a class="hhw-collection" href="site-index.html?collection=reference">
-            <div class="hhw-collection__top"><span>Look up / return</span><span class="hhw-collection__count" data-hhw-collection-count="reference">5 pages</span></div>
+            <div class="hhw-collection__top"><span>07 / Look up + return</span><span class="hhw-collection__count" data-hhw-collection-count="reference">5 pages</span></div>
             <div><h3>Quick Reference</h3><p>Glossaries, methodologies, playbooks, search-engine lists, and pages built to be opened exactly when needed.</p></div>
           </a>
           <a class="hhw-collection" href="site-index.html?collection=design">
-            <div class="hhw-collection__top"><span>Revisit / remix</span><span class="hhw-collection__count" data-hhw-collection-count="design">54 pages</span></div>
+            <div class="hhw-collection__top"><span>08 / Revisit + remix</span><span class="hhw-collection__count" data-hhw-collection-count="design">54 pages</span></div>
             <div><h3>Design Archive</h3><p>Boilerplates, alternate layouts, card grids, accordions, documentation themes, prototypes, and early versions—preserved, not hidden.</p></div>
           </a>
         </div>
       </section>
 
-      <section class="hhw-section" id="destinations" aria-labelledby="hhw-destinations-title">
+      <section class="hhw-section hhw-reveal" id="destinations" aria-labelledby="hhw-destinations-title">
         <div class="hhw-section__heading">
-          <h2 class="hhw-section__title" id="hhw-destinations-title">Good first stops.</h2>
+          <div class="hhw-section__head">
+            <p class="hhw-eyebrow">02 · curated_destinations</p>
+            <h2 class="hhw-section__title" id="hhw-destinations-title">Good first stops.</h2>
+          </div>
           <p class="hhw-section__copy">Not sure where to enter? These destinations show the range of the archive and lead naturally into the collections around them.</p>
         </div>
         <div class="hhw-destination-list">
@@ -103,8 +142,12 @@
         </div>
       </section>
 
-      <section class="hhw-archive-callout" id="archive" aria-labelledby="hhw-archive-title">
-        <div><h2 id="hhw-archive-title">Nothing gets lost in the margins.</h2><p>The complete archive includes the polished pages, the odd experiments, the alternate versions, and the legacy docs. Filter by collection or search every title and path.</p></div>
+      <section class="hhw-archive-callout hhw-reveal" id="archive" aria-labelledby="hhw-archive-title">
+        <div>
+          <p class="hhw-eyebrow">03 · complete_archive</p>
+          <h2 id="hhw-archive-title">Nothing gets lost in the margins.</h2>
+          <p>The complete archive includes the polished pages, the odd experiments, the alternate versions, and the legacy docs. Filter by collection or search every title and path.</p>
+        </div>
         <a class="hhw-button" href="site-index.html">Open all pages <span aria-hidden="true">→</span></a>
       </section>
     </main>
