@@ -3,6 +3,13 @@
 
   const scriptUrl = document.currentScript && document.currentScript.src;
   const siteRoot = scriptUrl ? new URL('../', scriptUrl) : new URL('./', window.location.href);
+  if (!document.querySelector('link[data-hhw-dossier]')) {
+    const dossierStyles = document.createElement('link');
+    dossierStyles.rel = 'stylesheet';
+    dossierStyles.dataset.hhwDossier = 'true';
+    dossierStyles.href = scriptUrl ? new URL('dossier.css', scriptUrl).href : new URL('assets/dossier.css', siteRoot).href;
+    document.head.append(dossierStyles);
+  }
   const catalog = window.HHW_CATALOG || { pages: [], collections: [] };
   const pages = Array.isArray(catalog.pages) ? catalog.pages : [];
   const collections = Array.isArray(catalog.collections) ? catalog.collections : [];
@@ -140,6 +147,7 @@
         <span>hackherway</span>
       </a>
       <span class="hhw-shell__current">${escapeHtml(cleanTitle(document.title))}</span>
+      <span class="hhw-shell__ticker" data-hhw-ticker aria-hidden="true"></span>
       <nav class="hhw-shell__nav" aria-label="Site navigation">
         <a class="hhw-shell__link" href="${pageUrl('index.html')}">${icons.home}<span class="hhw-shell__link-label">Home</span></a>
         <a class="hhw-shell__link hhw-shell__link--archive" href="${indexUrl()}">${icons.grid}<span>Archive</span></a>
@@ -228,6 +236,11 @@
     drawer.addEventListener('click', event => {
       if (event.target === drawer) closeDrawer();
     });
+    drawer.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      closeDrawer();
+    });
     drawer.addEventListener('cancel', event => {
       event.preventDefault();
       closeDrawer();
@@ -243,14 +256,107 @@
     footer.className = 'hhw-site-footer';
     footer.dataset.hhwFooter = 'true';
     footer.innerHTML = `
-      <a class="hhw-site-footer__brand" href="${pageUrl('index.html')}">hackherway <span style="color:var(--hhw-accent)">■</span></a>
+      <div class="hhw-site-footer__stars" aria-hidden="true">
+        <img src="https://pixelsafari.neocities.org/dividers/rainbowstars4.gif" alt="" loading="lazy">
+        <img src="https://pixelsafari.neocities.org/dividers/rainbowstars4.gif" alt="" loading="lazy">
+      </div>
+      <div class="hhw-site-footer__content">
+        <p><a class="hhw-site-footer__brand" href="${pageUrl('index.html')}">hackherway cybersecurity</a></p>
+        <p>· © 1996–2027 · Educational content only · No warranties implied ·</p>
+        <p aria-hidden="true">• • •</p>
+        <p class="hhw-site-footer__motto">Built with curiosity, caffeine, and controlled paranoia</p>
+        <p class="hhw-site-footer__signature">made with ❤️ by hackherway • mindhackdiva • gutter princess</p>
+        <p class="hhw-site-footer__code">• s08 🩷 a02 • b10 💙 j25 • k08 💚 d14 •</p>
+      </div>
+      <div class="hhw-site-footer__counter">
+        <span>Visitors since Nov 2011</span>
+        <a href="https://www.hitwebcounter.com/counterresources.php" target="_blank" rel="noopener noreferrer" aria-label="Visitor counter information">
+          <img src="https://hitwebcounter.com/counter/counter.php?page=320569&amp;style=0038&amp;nbdigits=8&amp;type=ip&amp;initCount=0" alt="HackHerWay visitor counter" width="130" height="25">
+        </a>
+      </div>
+      <div class="hhw-site-footer__stars" aria-hidden="true">
+        <img src="https://pixelsafari.neocities.org/dividers/rainbowstars4.gif" alt="" loading="lazy">
+        <img src="https://pixelsafari.neocities.org/dividers/rainbowstars4.gif" alt="" loading="lazy">
+      </div>
       <nav class="hhw-site-footer__links" aria-label="Footer navigation">
         <a href="${pageUrl('index.html')}">Home</a>
         <a href="${indexUrl()}">All pages</a>
         <a href="https://github.com/d0midigi/hackherway" target="_blank" rel="noopener noreferrer">GitHub repository</a>
         <a href="#hhw-top">Back to top ↑</a>
-      </nav>`;
+      </nav>
+      <div class="hhw-site-footer__socials">
+        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+        </a>
+        <a href="https://github.com/d0midigi/hackherway" target="_blank" rel="noopener noreferrer" aria-label="HackHerWay on GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </a>
+      </div>`;
     document.body.append(footer);
+    window.requestAnimationFrame(adjustLegacyFooter);
+    window.addEventListener('resize', adjustLegacyFooter, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(adjustLegacyFooter);
+  }
+
+  function adjustLegacyFooter() {
+    const footer = document.querySelector('[data-hhw-footer]');
+    if (!footer || document.body.classList.contains('hhw-page')) return;
+    footer.style.marginTop = '0px';
+    const footerTop = footer.getBoundingClientRect().top + window.scrollY;
+    let contentBottom = 0;
+    [...document.body.children].forEach(element => {
+      if (element === footer || element.matches('[data-hhw-shell], [data-hhw-drawer], script, style, noscript')) return;
+      const style = getComputedStyle(element);
+      if (style.display === 'none' || style.position === 'fixed') return;
+      const rect = element.getBoundingClientRect();
+      if (rect.height) contentBottom = Math.max(contentBottom, rect.bottom + window.scrollY);
+    });
+    footer.style.marginTop = `${Math.max(24, Math.ceil(contentBottom - footerTop + 32))}px`;
+  }
+
+  function applySharedTheme() {
+    if (!document.body.classList.contains('hhw-page')) {
+      document.body.classList.add('hhw-legacy-theme');
+    }
+  }
+
+  function initReveals() {
+    if (!document.body.classList.contains('hhw-page')) {
+      document.querySelectorAll('main > section, main > article, body > section, body > article').forEach((element, index) => {
+        if (index < 16 && !element.matches('[data-hhw-shell], [data-hhw-footer]')) element.classList.add('hhw-reveal');
+      });
+    }
+    const targets = [...document.querySelectorAll('.hhw-reveal')];
+    if (!targets.length) return;
+    if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+      targets.forEach(element => element.classList.add('is-visible'));
+      return;
+    }
+    document.body.classList.add('hhw-reveal-ready');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.04 });
+    targets.forEach(element => observer.observe(element));
+  }
+
+  function initTicker() {
+    const ticker = document.querySelector('[data-hhw-ticker]');
+    if (!ticker) return;
+    const ones = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+    const tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty'];
+    const word = number => number < 20 ? ones[number] : `${tens[Math.floor(number / 10)]}${number % 10 ? `-${ones[number % 10]}` : ''}`;
+    const update = () => {
+      const now = new Date();
+      const hour = now.getHours() % 12 || 12;
+      ticker.textContent = `local · ${word(hour)} ${word(now.getMinutes())}`;
+      ticker.title = now.toLocaleTimeString();
+    };
+    update();
+    window.setInterval(update, 30000);
   }
 
   function adjustLegacyFixedRegions() {
@@ -402,6 +508,7 @@
   }
 
   async function init() {
+    applySharedTheme();
     try {
       await loadRepositoryFallback();
     } catch (error) {
@@ -411,6 +518,8 @@
     initHome();
     initArchive();
     initLibrary();
+    initReveals();
+    initTicker();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
